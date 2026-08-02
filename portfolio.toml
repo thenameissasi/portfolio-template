@@ -1,4 +1,4 @@
-# Minimalist Developer Portfolio Configuration
+# Minimal Developer Portfolio Configuration
 # Edit this file to customize your portfolio, then run `python3 build.py`
 
 [profile]
@@ -7,8 +7,13 @@ avatar = "assets/avatar.jpg"
 bio = "Software Engineer & Hardware Enthusiast building high-performance systems and open-source tools. Currently exploring distributed microarchitectures and low-level software interaction."
 
 [features]
+show_about = true
+show_experience = true
+show_projects = true
+show_skills = true
 show_blogs = true
 show_resume = true
+show_contact = true
 
 [links]
 x = "https://x.com/username"
@@ -20,7 +25,7 @@ resume = "assets/resume.pdf" # Or external URL: "https://upload.wikimedia.org/wi
 template = "https://github.com/thenameissasi/portfolio-template"
 
 [[blogs]]
-title = "Building Fast Minimalist Websites with Zero Framework Overhead"
+title = "Building Fast Minimal Websites with Zero Framework Overhead"
 date = "Jun 2026"
 url = "https://github.com"
 summary = "A deep dive into compiling simple TOML configuration files into pitch-black, pixel-perfect HTML/CSS."

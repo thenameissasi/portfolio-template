@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Portfolio Compiler / Generator
-Compiles portfolio.toml into index.html matching Brian Lovin minimalist aesthetic.
+Compiles portfolio.toml into index.html matching Brian Lovin minimal aesthetic.
 """
 
 import os
@@ -18,8 +18,13 @@ def generate_html(data):
     skills = data.get("skills", [])
     blogs = data.get("blogs", [])
 
+    show_about = features.get("show_about", True)
+    show_experience = features.get("show_experience", True)
+    show_projects = features.get("show_projects", True)
+    show_skills = features.get("show_skills", True)
     show_blogs = features.get("show_blogs", True)
     show_resume = features.get("show_resume", True)
+    show_contact = features.get("show_contact", True)
 
     name = profile.get("name", "John Doe")
     avatar = profile.get("avatar", "assets/avatar.jpg")
@@ -34,6 +39,10 @@ def generate_html(data):
     template_url = links.get("template", "https://github.com/thenameissasi/portfolio-template")
 
     # Dynamic Nav Links
+    nav_about = '          <a href="#about" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">About</a>\n' if show_about else ''
+    nav_experience = '          <a href="#experience" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">Experience</a>\n' if show_experience else ''
+    nav_projects = '          <a href="#projects" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">Projects</a>\n' if show_projects else ''
+    nav_skills = '          <a href="#skills" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">Skills</a>\n' if show_skills else ''
     nav_blogs = '          <a href="#blogs" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">Blogs</a>\n' if show_blogs else ''
     nav_resume = f'          <a href="{resume_url}" target="_blank" rel="noopener noreferrer" class="nav-item nav-resume-btn">Resume PDF ↗</a>\n' if show_resume else ''
 
@@ -51,151 +60,8 @@ def generate_html(data):
           </a>
         </div>""" if show_resume else ""
 
-    # Generate Blogs Section
-    blogs_html = ""
-    if show_blogs and blogs:
-        blog_items = ""
-        for b in blogs:
-            b_url = b.get("url", "#")
-            b_title = b.get("title", "")
-            b_date = b.get("date", "")
-            b_summary = b.get("summary", "")
-
-            if b_url and b_url != "#":
-                title_elem = f'<a href="{b_url}" target="_blank" rel="noopener noreferrer" class="blog-title-link">{b_title} <span class="external-arrow">↗</span></a>'
-            else:
-                title_elem = f'<span class="blog-title">{b_title}</span>'
-
-            summary_p = f'\n          <p class="blog-summary">{b_summary}</p>' if b_summary else ''
-
-            blog_items += f"""        <div class="blog-item">
-          <div class="blog-header">
-            {title_elem}
-            <span class="blog-date">{b_date}</span>
-          </div>{summary_p}
-        </div>\n"""
-
-        blogs_html = f"""    <!-- Blogs Section -->
-    <section id="blogs" class="content-section">
-      <h2 class="section-title">
-        Blogs <span class="arrow">›</span>
-      </h2>
-
-      <div class="list-container">
-{blog_items}      </div>
-    </section>\n\n"""
-
-    # Generate Experience Section
-    exp_html = ""
-    for item in experience:
-        bullets_html = "".join([f"              <li>{b}</li>\n" for b in item.get("bullets", [])])
-        url = item.get("url")
-        if url:
-            title_html = f'<a href="{url}" target="_blank" rel="noopener noreferrer" class="item-title-link" onclick="event.stopPropagation();">{item.get("title", "")} <span class="external-arrow">↗</span></a>'
-        else:
-            title_html = f'<span class="item-title">{item.get("title", "")}</span>'
-
-        exp_html += f"""        <details class="item-details" open>
-          <summary class="item-summary">
-            <div class="item-header">
-              {title_html}
-              <span class="item-meta">{item.get('meta', '')}</span>
-            </div>
-            <span class="item-date">{item.get('date', '')}</span>
-          </summary>
-          <div class="item-content">
-            <ul>
-{bullets_html}            </ul>
-          </div>
-        </details>\n"""
-
-    # Generate Projects Section
-    proj_html = ""
-    for idx, item in enumerate(projects, 1):
-        bullets_html = "".join([f"              <li>{b}</li>\n" for b in item.get("bullets", [])])
-        url = item.get("url")
-        if url:
-            title_html = f'<a href="{url}" target="_blank" rel="noopener noreferrer" class="item-title-link" onclick="event.stopPropagation();">{item.get("title", "")} <span class="external-arrow">↗</span></a>'
-        else:
-            title_html = f'<span class="item-title">{item.get("title", "")}</span>'
-
-        proj_html += f"""        <!-- Project {idx} -->
-        <details class="item-details" open>
-          <summary class="item-summary">
-            <div class="item-header">
-              {title_html}
-              <span class="item-meta">{item.get('meta', '')}</span>
-            </div>
-            <span class="item-date">{item.get('date', '')}</span>
-          </summary>
-          <div class="item-content">
-            <ul>
-{bullets_html}            </ul>
-          </div>
-        </details>\n"""
-
-    # Generate Skills Section
-    skills_html = ""
-    for sk in skills:
-        cat = sk.get("category", "")
-        vals = sk.get("items", "")
-        # Format HDL uppercase
-        label = "HDL" if cat.upper() == "HDL" else cat
-        skills_html += f"""        <div class="skill-category">
-          <span class="skill-label">{label}</span>
-          <span class="skill-val">{vals}</span>
-        </div>\n"""
-
-    html_content = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{name}</title>
-  <meta name="description" content="Portfolio of {name}">
-  
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <!-- Navigation Bar -->
-  <header class="site-header">
-    <div class="header-inner">
-      <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
-      <label for="menu-toggle" class="menu-btn" aria-label="Toggle navigation menu">
-        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </label>
-
-      <!-- Nav Menu Drawer / Overlay -->
-      <nav class="nav-drawer">
-        <label for="menu-toggle" class="nav-drawer-backdrop" aria-label="Close menu"></label>
-        <div class="nav-links">
-          <a href="#about" class="nav-item" onclick="document.getElementById('menu-toggle').checked = false">About</a>
-          <a href="#experience" class="nav-item" onclick="document.getElementById('menu-toggle').checked = false">Experience</a>
-          <a href="#projects" class="nav-item" onclick="document.getElementById('menu-toggle').checked = false">Projects</a>
-          <a href="#skills" class="nav-item" onclick="document.getElementById('menu-toggle').checked = false">Skills</a>
-{nav_blogs}{nav_resume}        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="main-container">
-
-    <!-- Bio / Profile Hero Section -->
+    # Generate About / Hero Section
+    about_html = f"""    <!-- Bio / Profile Hero Section -->
     <section id="about" class="hero-section">
       <div class="avatar-container">
         <img src="{avatar}" alt="{name}" class="avatar-img">
@@ -234,39 +100,141 @@ def generate_html(data):
           </svg>
         </a>
       </div>{hero_resume_html}
-    </section>
+    </section>\n\n""" if show_about else ""
 
-    <!-- Experience Section -->
+    # Generate Blogs Section
+    blogs_html = ""
+    if show_blogs and blogs:
+        blog_items = ""
+        for b in blogs:
+            b_url = b.get("url", "#")
+            b_title = b.get("title", "")
+            b_date = b.get("date", "")
+            b_summary = b.get("summary", "")
+
+            if b_url and b_url != "#":
+                title_elem = f'<a href="{b_url}" target="_blank" rel="noopener noreferrer" class="blog-title-link">{b_title} <span class="external-arrow">↗</span></a>'
+            else:
+                title_elem = f'<span class="blog-title">{b_title}</span>'
+
+            summary_p = f'\n          <p class="blog-summary">{b_summary}</p>' if b_summary else ''
+
+            blog_items += f"""        <div class="blog-item">
+          <div class="blog-header">
+            {title_elem}
+            <span class="blog-date">{b_date}</span>
+          </div>{summary_p}
+        </div>\n"""
+
+        blogs_html = f"""    <!-- Blogs Section -->
+    <section id="blogs" class="content-section">
+      <h2 class="section-title">
+        Blogs <span class="arrow">›</span>
+      </h2>
+
+      <div class="list-container">
+{blog_items}      </div>
+    </section>\n\n"""
+
+    # Generate Experience Section
+    exp_html = ""
+    if show_experience and experience:
+        item_blocks = ""
+        for item in experience:
+            bullets_html = "".join([f"              <li>{b}</li>\n" for b in item.get("bullets", [])])
+            url = item.get("url")
+            if url:
+                title_html = f'<a href="{url}" target="_blank" rel="noopener noreferrer" class="item-title-link" onclick="event.stopPropagation();">{item.get("title", "")} <span class="external-arrow">↗</span></a>'
+            else:
+                title_html = f'<span class="item-title">{item.get("title", "")}</span>'
+
+            item_blocks += f"""        <details class="item-details" open>
+          <summary class="item-summary">
+            <div class="item-header">
+              {title_html}
+              <span class="item-meta">{item.get('meta', '')}</span>
+            </div>
+            <span class="item-date">{item.get('date', '')}</span>
+          </summary>
+          <div class="item-content">
+            <ul>
+{bullets_html}            </ul>
+          </div>
+        </details>\n"""
+
+        exp_html = f"""    <!-- Experience Section -->
     <section id="experience" class="content-section">
       <h2 class="section-title">
         Experience <span class="arrow">›</span>
       </h2>
 
       <div class="list-container">
-{exp_html}      </div>
-    </section>
+{item_blocks}      </div>
+    </section>\n\n"""
 
-    <!-- Projects Section -->
+    # Generate Projects Section
+    proj_html = ""
+    if show_projects and projects:
+        item_blocks = ""
+        for idx, item in enumerate(projects, 1):
+            bullets_html = "".join([f"              <li>{b}</li>\n" for b in item.get("bullets", [])])
+            url = item.get("url")
+            if url:
+                title_html = f'<a href="{url}" target="_blank" rel="noopener noreferrer" class="item-title-link" onclick="event.stopPropagation();">{item.get("title", "")} <span class="external-arrow">↗</span></a>'
+            else:
+                title_html = f'<span class="item-title">{item.get("title", "")}</span>'
+
+            item_blocks += f"""        <!-- Project {idx} -->
+        <details class="item-details" open>
+          <summary class="item-summary">
+            <div class="item-header">
+              {title_html}
+              <span class="item-meta">{item.get('meta', '')}</span>
+            </div>
+            <span class="item-date">{item.get('date', '')}</span>
+          </summary>
+          <div class="item-content">
+            <ul>
+{bullets_html}            </ul>
+          </div>
+        </details>\n"""
+
+        proj_html = f"""    <!-- Projects Section -->
     <section id="projects" class="content-section">
       <h2 class="section-title">
         Projects <span class="arrow">›</span>
       </h2>
 
       <div class="list-container">
-{proj_html}      </div>
-    </section>
+{item_blocks}      </div>
+    </section>\n\n"""
 
-    <!-- Technical Skills Section -->
+    # Generate Skills Section
+    skills_html = ""
+    if show_skills and skills:
+        skill_cats = ""
+        for sk in skills:
+            cat = sk.get("category", "")
+            vals = sk.get("items", "")
+            label = "HDL" if cat.upper() == "HDL" else cat
+            skill_cats += f"""        <div class="skill-category">
+          <span class="skill-label">{label}</span>
+          <span class="skill-val">{vals}</span>
+        </div>\n"""
+
+        skills_html = f"""    <!-- Technical Skills Section -->
     <section id="skills" class="content-section">
       <h2 class="section-title">
         Technical Skills <span class="arrow">›</span>
       </h2>
 
       <div class="skills-grid">
-{skills_html}      </div>
-    </section>
+{skill_cats}      </div>
+    </section>\n\n"""
 
-{blogs_html}    <!-- Contact & Footer -->
+    # Generate Footer / Contact Section
+    if show_contact:
+        footer_html = f"""    <!-- Contact & Footer -->
     <footer id="contact" class="site-footer">
       <h2 class="section-title">
         Connect <span class="arrow">›</span>
@@ -309,8 +277,61 @@ def generate_html(data):
       <div class="footer-bottom">
         <p>© <a href="{website_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">{name}</a>. Inspired by <a href="https://brianlovin.com/" target="_blank" rel="noopener noreferrer" class="white-underline-link">Brian Lovin</a>. Built using <a href="{template_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">github.com/thenameissasi/portfolio-template</a>.</p>
       </div>
-    </footer>
+    </footer>"""
+    else:
+        footer_html = f"""    <!-- Minimal Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-bottom">
+        <p>© <a href="{website_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">{name}</a>. Inspired by <a href="https://brianlovin.com/" target="_blank" rel="noopener noreferrer" class="white-underline-link">Brian Lovin</a>. Built using <a href="{template_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">github.com/thenameissasi/portfolio-template</a>.</p>
+      </div>
+    </footer>"""
 
+    html_content = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{name}</title>
+  <meta name="description" content="Portfolio of {name}">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox">
+      <label for="menu-toggle" class="menu-btn" aria-label="Toggle navigation menu">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </label>
+
+      <!-- Nav Menu Drawer / Overlay -->
+      <nav class="nav-drawer">
+        <label for="menu-toggle" class="nav-drawer-backdrop" aria-label="Close menu"></label>
+        <div class="nav-links">
+{nav_about}{nav_experience}{nav_projects}{nav_skills}{nav_blogs}{nav_resume}        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+{about_html}{exp_html}{proj_html}{skills_html}{blogs_html}{footer_html}
   </main>
 
 </body>

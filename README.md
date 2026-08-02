@@ -1,6 +1,6 @@
-# ⚡ Minimalist Developer Portfolio Generator
+# ⚡ Minimal Developer Portfolio Generator
 
-A pitch-black, pixel-perfect minimalist portfolio site generator inspired by [brianlovin.com](https://brianlovin.com/).
+A pitch-black, pixel-perfect minimal portfolio site generator inspired by [brianlovin.com](https://brianlovin.com/).
 
 Describe your entire portfolio (bio, experience, projects, skills, blogs) in a single human-readable configuration file ([`portfolio.toml`](./portfolio.toml)), and compile it to a static HTML/CSS website with a single command!
 
@@ -18,87 +18,9 @@ Describe your entire portfolio (bio, experience, projects, skills, blogs) in a s
 
 ---
 
-## 📖 Complete Guide: How to Edit `portfolio.toml`
+## 📖 How to Edit `portfolio.toml`
 
-All website content is managed inside [`portfolio.toml`](./portfolio.toml). Open it in any text editor (VS Code, Sublime, Vim, Notepad) and customize the fields below:
-
-### 1. Profile Section (`[profile]`)
-```toml
-[profile]
-name = "John Doe"
-avatar = "assets/avatar.jpg" # Local filepath or web image URL
-bio = "Software Engineer & Hardware Enthusiast building high-performance systems and open-source tools."
-```
-
-### 2. Feature Toggles (`[features]`)
-Control which optional sections or buttons appear on your website:
-```toml
-[features]
-show_blogs = true     # Set to false to hide the Blogs section
-show_resume = true    # Set to false to hide the Resume PDF button
-```
-
-### 3. Links & Socials (`[links]`)
-```toml
-[links]
-x = "https://x.com/username"
-github = "https://github.com/username"
-linkedin = "https://linkedin.com/in/username"
-email = "john.doe@example.com"
-website = "https://username.github.io"
-resume = "assets/resume.pdf" # Local asset path OR remote URL (e.g. "https://domain.com/resume.pdf")
-template = "https://github.com/thenameissasi/portfolio-template"
-```
-
-### 4. Experience Section (`[[experience]]`)
-Add one or more experience blocks using `[[experience]]`:
-```toml
-[[experience]]
-title = "Senior Systems Engineer"
-meta = "Apex Tech Labs"
-date = "2024 – Present"
-url = "https://example.com" # Optional external link
-bullets = [
-  "Architected high-throughput data processing pipelines handling 100k+ events/sec.",
-  "Designed custom SIMD acceleration modules in Rust and C++."
-]
-```
-
-### 5. Projects Section (`[[projects]]`)
-Add your key projects using `[[projects]]`:
-```toml
-[[projects]]
-title = "HyperDrive: High-Performance Cache Engine"
-meta = "Open Source Project"
-date = "2026"
-url = "https://github.com/username/hyperdrive" # Clicking title opens this repository
-bullets = [
-  "Built an in-memory key-value cache engine in C++ featuring non-blocking concurrency.",
-  "Achieved 2.5x throughput improvement compared to redis benchmarks."
-]
-```
-
-### 6. Writing / Blogs Section (`[[blogs]]`)
-Add blog posts or technical articles using `[[blogs]]`:
-```toml
-[[blogs]]
-title = "Building Fast Minimalist Websites with Zero Framework Overhead"
-date = "Jun 2026"
-url = "https://yourblogdomain.com/post-slug" # Clicking title opens article
-summary = "A deep dive into compiling simple TOML configuration files into pitch-black HTML/CSS."
-```
-
-### 7. Technical Skills Section (`[[skills]]`)
-Group your skills into categories using `[[skills]]`:
-```toml
-[[skills]]
-category = "Languages"
-items = "C++, C, Rust, Python, SystemVerilog"
-
-[[skills]]
-category = "Tools & Infrastructure"
-items = "Linux, Git, Docker, CMake, GDB, Valgrind"
-```
+All website content is managed inside [`portfolio.toml`](./portfolio.toml). For a detailed walkthrough on customizing each configuration section, see the dedicated [**Editing TOML Guide**](./EDITING_GUIDE.md).
 
 ---
 
@@ -167,6 +89,7 @@ If you prefer building locally and pushing the generated `index.html` directly:
 ```text
 portfolio-template/
 ├── portfolio.toml         # ✏️ Main content source file (Edit this!)
+├── EDITING_GUIDE.md       # 📖 Complete guide for editing portfolio.toml
 ├── build.py               # ⚙️ Python compiler script
 ├── styles.css             # 🎨 CSS design system & blur animations
 ├── index.html             # 🌐 Compiled static HTML website
