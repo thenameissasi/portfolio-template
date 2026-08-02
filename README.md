@@ -136,10 +136,7 @@ Open `http://localhost:8080/` in your web browser.
 5. Edit the `portfolio.toml`, and  run the Github Action.
 6. GitHub Actions will automatically build and deploy your site to `https://<your-username>.github.io`! 🎉
 
----
 
-
----
 
 ### Method 2: Local Build & Manual Git Push (Static Branch Deployment)
 
