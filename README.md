@@ -129,39 +129,15 @@ Open `http://localhost:8080/` in your web browser.
 
 ### Method 1: Automated GitHub Actions (Recommended)
 
-#### Option A: Forking this Repository
 1. Click the **Fork** button at the top right of this GitHub page.
 2. Rename your forked repository to `<your-username>.github.io` in **Settings** → **General**.
 3. In your fork, go to the **Actions** tab and click **"I understand my workflows, go ahead and enable them"**.
 4. Go to **Settings** → **Pages** → under **Source**, select **GitHub Actions**.
-5. Clone your fork locally, edit `portfolio.toml`, and push:
-   ```bash
-   git clone https://github.com/<your-username>/<your-username>.github.io.git
-   cd <your-username>.github.io
-   # Edit portfolio.toml
-   git add .
-   git commit -m "Update portfolio content"
-   git push origin main
-   ```
+5. Edit the `portfolio.toml`, and  run the Github Action.
 6. GitHub Actions will automatically build and deploy your site to `https://<your-username>.github.io`! 🎉
 
 ---
 
-#### Option B: Creating a New Repository from Scratch
-1. Create a new repository on GitHub named `<your-username>.github.io`.
-2. Clone or download this project folder onto your computer.
-3. Edit [`portfolio.toml`](./portfolio.toml) with your info.
-4. Push the project to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio release"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-   git push -u origin main
-   ```
-5. On GitHub, go to **Settings** → **Pages** → **Source**, and select **GitHub Actions**.
-6. Every `git push` will now automatically build and publish your site!
 
 ---
 
