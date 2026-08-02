@@ -47,7 +47,7 @@ linkedin = "https://linkedin.com/in/username"
 email = "john.doe@example.com"
 website = "https://username.github.io"
 resume = "assets/resume.pdf" # Local asset path OR remote URL (e.g. "https://domain.com/resume.pdf")
-template = "https://github.com/thenameisasi/portfolio-template"
+template = "https://github.com/thenameissasi/portfolio-template"
 ```
 
 ### 4. Experience Section (`[[experience]]`)

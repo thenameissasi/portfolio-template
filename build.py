@@ -31,7 +31,7 @@ def generate_html(data):
     email_url = links.get("email", "john.doe@example.com")
     website_url = links.get("website", "https://username.github.io")
     resume_url = links.get("resume", "assets/resume.pdf")
-    template_url = links.get("template", "https://github.com/thenameisasi/portfolio-template")
+    template_url = links.get("template", "https://github.com/thenameissasi/portfolio-template")
 
     # Dynamic Nav Links
     nav_blogs = '          <a href="#blogs" class="nav-item" onclick="document.getElementById(\'menu-toggle\').checked = false">Blogs</a>\n' if show_blogs else ''
@@ -307,7 +307,7 @@ def generate_html(data):
       </div>
 
       <div class="footer-bottom">
-        <p>© <a href="{website_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">{name}</a>. Inspired by <a href="https://brianlovin.com/" target="_blank" rel="noopener noreferrer" class="white-underline-link">Brian Lovin</a>. Built using <a href="{template_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">github.com/thenameisasi/portfolio-template</a>.</p>
+        <p>© <a href="{website_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">{name}</a>. Inspired by <a href="https://brianlovin.com/" target="_blank" rel="noopener noreferrer" class="white-underline-link">Brian Lovin</a>. Built using <a href="{template_url}" target="_blank" rel="noopener noreferrer" class="white-underline-link">github.com/thenameissasi/portfolio-template</a>.</p>
       </div>
     </footer>
 
