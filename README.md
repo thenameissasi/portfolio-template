@@ -133,8 +133,8 @@ Open `http://localhost:8080/` in your web browser.
 2. Rename your forked repository to `<your-username>.github.io` in **Settings** → **General**.
 3. In your fork, go to the **Actions** tab and click **"I understand my workflows, go ahead and enable them"**.
 4. Go to **Settings** → **Pages** → under **Source**, select **GitHub Actions**.
-5. Edit the `portfolio.toml`, and  run the Github Action.
-6. GitHub Actions will automatically build and deploy your site to `https://<your-username>.github.io`! 🎉
+5. Edit `portfolio.toml` and push your changes, or manually trigger the build from the **Actions** tab by selecting **Deploy Portfolio to GitHub Pages** and clicking **Run workflow**.
+6. GitHub Actions will build and deploy your site to `https://<your-username>.github.io`! 🎉
 
 
 
